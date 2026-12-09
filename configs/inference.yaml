@@ -1,0 +1,159 @@
+clip_model: openai/clip-vit-base-patch16
+device: auto
+threshold: 0.0
+decision_threshold: 0.5
+frame_threshold: 0.5
+class_threshold: 0.5
+max_predicted_classes: 1
+class_gate_weight: 0.0
+text_alignment_temperature: 0.1
+class_text_fusion_weight: 0.1
+clip_class_fusion_weight: 0.05
+local_class_fusion_weight: 0.1
+behavior_class_fusion_weight: 0.05
+dynamic_class_fusion_weight: 0.0
+event_class_fusion_weight: 0.03
+event_class_temperature: 0.2
+segment_class_learned_weight: 0.35
+segment_class_text_weight: 0.22
+segment_class_clip_weight: 0.22
+segment_class_local_weight: 0.16
+segment_class_event_weight: 0.12
+segment_class_behavior_weight: 0.06
+segment_class_dynamic_weight: 0.0
+segment_class_visual_prototype_weight: 0.25
+segment_class_topk_ratio: 0.3
+segment_classwise_topk_ratio: 0.15
+segment_pool_anomaly_topk_weight: 0.45
+segment_pool_class_topk_weight: 0.35
+segment_pool_anomaly_attention_weight: 0.2
+segment_evidence_calibrator_scale: 0.25
+use_classwise_evidence_gate: false
+use_cross_class_evidence_calibrator: false
+cross_class_evidence_calibrator_scale: 0.25
+frame_score_fusion_alpha: 0.35
+frame_score_source: learned
+frame_clip_prior_weight: 0.6
+frame_clip_prior_source: reference_contrastive
+frame_peak_sharpening_weight: 0.0
+frame_peak_sharpening_quantile: 0.65
+frame_peak_sharpening_temperature: 8.0
+frame_peak_min_scale: 0.35
+class_logit_adjustment_strength: 0.1
+use_domain_adapter: true
+domain_adapter_bottleneck: 128
+domain_adapter_scale: 0.15
+use_text_prototype_adapter: true
+text_prototype_scale: 0.08
+train_text_prototype_adapter: true
+train_domain_adapter: true
+batch_size: 16
+top_k: 5
+local_attention_mode: learned_global
+local_attention_local_text_weight: 1.0
+local_attention_context_residual_weight: 0.2
+local_attention_temperature: 1.0
+local_attention_class_prior_temperature: 0.1
+local_attention_dim: 128
+local_attention_learned_weight: 1.0
+local_match_max_weight: 0.6
+local_match_topk_path_weight: 0.8
+patch_tracker_one_to_one: false
+min_segment_length: 3
+frame_smoothing_window: 15
+segment_merge_gap: 2
+segment_proposal_mode: single
+segment_proposal_relative_thresholds:
+- 0.35
+- 0.5
+- 0.7
+segment_proposal_max_per_video: 4
+segment_proposal_nms_iou: 0.75
+segment_score_source: pre_sharpened
+segment_frame_threshold: null
+temporal_attention_window: 9
+flow_backend: farneback
+flow_use_local_regions: true
+flow_local_radius_ratio: 0.0556
+flow_compensate_global_motion: true
+flow_use_motion_regions: true
+flow_motion_region_top_k: 3
+flow_motion_saliency_percentile: 95.0
+flow_motion_saliency_min_score: 0.75
+flow_motion_region_mode: prefer_motion
+motion_feature_scale: 0.1
+behavior_feature_scale: 0.35
+feature_cache_dir: outputs/feature_cache
+ablations:
+  use_multiscale: true
+  use_local_text: true
+  use_motion: true
+  use_temporal: true
+pyramid_layers:
+  low: 3
+  mid: 6
+  high: -1
+prompts:
+  normal:
+  - a normal highway scene with vehicles driving safely
+  - vehicles moving normally on an expressway
+  - smooth traffic flow on a clear highway
+  - a highway road without accidents or obstacles
+  - normal cars driving in the correct direction
+  pedestrian_walk:
+  - a pedestrian walking on the highway lane
+  - a person crossing an expressway lane
+  - a small pedestrian appearing on a highway road
+  - a person walking near fast moving vehicles on a highway
+  vehicle_uturn:
+  - a vehicle making a U-turn across highway lanes
+  - a car turning around on an expressway
+  - a vehicle rotating and changing to the opposite direction on a highway
+  - a dangerous U-turn maneuver in highway traffic
+  wrong_way:
+  - a vehicle driving against the traffic direction on a highway
+  - a car moving in the opposite direction of other vehicles
+  - wrong-way driving on an expressway lane
+  - a vehicle facing oncoming traffic on a highway
+  stopped_vehicle:
+  - a vehicle stopped in a highway lane
+  - a disabled car blocking an expressway lane
+  - a stationary vehicle in the middle of moving highway traffic
+  - a car stopped abnormally while other vehicles are moving
+  vehicle_collision:
+  - two vehicles collided on a highway
+  - a traffic crash between cars on an expressway
+  - damaged vehicles with road debris after a collision
+  - vehicles crashed together and blocking highway lanes
+  - a car crash scene with dust and broken parts on the road
+  object_collision:
+  - a vehicle crashed into a roadside object
+  - a car hit a barrier on a highway
+  - a vehicle collided with a traffic cone or guardrail
+  - a car hitting an obstacle with impact debris on the expressway
+  non_motor_vehicle:
+  - a bicycle appearing on a highway lane
+  - an electric bike moving on an expressway
+  - a non motor vehicle entering a highway road
+  - a small two-wheeled vehicle on a highway
+  vehicle_fire:
+  - a vehicle on fire with visible flames on a highway
+  - a burning car with visible flames
+  - fire coming from a vehicle engine on an expressway
+  - orange flames from a burning vehicle
+  rollover:
+  - an overturned vehicle on a highway
+  - a car lying on its side after a rollover
+  - a truck rolled over and blocking the road
+  - a vehicle flipped over on an expressway
+  congestion:
+  - traffic congestion on a highway
+  - a long queue of slow vehicles on an expressway
+  - dense stopped traffic blocking highway lanes
+  - many vehicles moving slowly in a traffic jam
+  road_obstacle:
+  - debris lying on a highway lane
+  - an object blocking an expressway lane
+  - a fallen object on the road surface
+  - small road debris appearing in a traffic lane
+localization_smoothing_window: 3
