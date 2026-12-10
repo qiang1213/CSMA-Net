@@ -60,4 +60,9 @@ checkpoint can override configuration values during checkpoint loading.
 
 ## Data and weights
 
-Data and trained weights are not distributed in this source-only release.
+The [HEVAD dataset repository](https://github.com/qiang1213/HEVAD) provides event
+annotations, fixed train/validation/test splits, frame metadata, and the Baidu
+Netdisk download entry for the 200-video release. Images are hosted separately
+and are not included in this code repository.
+
+Trained weights are not distributed in this source-only release.
